@@ -60,6 +60,11 @@ struct QuizView: View {
                             Text("Przechyl telefon: w lewo = Fałsz, w prawo = Prawda")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
+                            #if targetEnvironment(simulator)
+                            Text("Symulator: użyj strzałek ← / → na klawiaturze")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                            #endif
                         }
                         if vm.hintsLeft > 0 && !vm.hintVisible {
                             Text("Potrząśnij telefonem, aby zobaczyć podpowiedź")

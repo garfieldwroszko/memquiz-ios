@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		18D55E3CFA856A656B510B4F /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = A8C3C44C696CA91455BC2046 /* Alamofire */; };
+		364A7CEFEB2815A8BCB67677 /* DGCharts in Frameworks */ = {isa = PBXBuildFile; productRef = 37569E4B453A10FA097F9370 /* DGCharts */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +29,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				18D55E3CFA856A656B510B4F /* Alamofire in Frameworks */,
+				364A7CEFEB2815A8BCB67677 /* DGCharts in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +73,7 @@
 			name = MemQuiz;
 			packageProductDependencies = (
 				A8C3C44C696CA91455BC2046 /* Alamofire */,
+				37569E4B453A10FA097F9370 /* DGCharts */,
 			);
 			productName = MemQuiz;
 			productReference = DD63AFD220F2C2053C069634 /* MemQuiz.app */;
@@ -102,6 +105,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				17AC1ACF189C606C61FDD86B /* XCRemoteSwiftPackageReference "Alamofire" */,
+				A9805003FD642DBAA17FF12E /* XCRemoteSwiftPackageReference "Charts" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8410E682795EAFC83168BE9F /* Products */;
@@ -269,6 +273,14 @@
 				minimumVersion = 5.10.0;
 			};
 		};
+		A9805003FD642DBAA17FF12E /* XCRemoteSwiftPackageReference "Charts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ChartsOrg/Charts";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.1.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -276,6 +288,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 17AC1ACF189C606C61FDD86B /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		37569E4B453A10FA097F9370 /* DGCharts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A9805003FD642DBAA17FF12E /* XCRemoteSwiftPackageReference "Charts" */;
+			productName = DGCharts;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

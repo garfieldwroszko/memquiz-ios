@@ -34,6 +34,9 @@ MemQuiz/
 Folder `MemQuiz/` jest synchronizowany z projektem: nowe pliki `.swift` dodane do niego
 (także spoza Xcode) automatycznie trafiają do kompilacji.
 
-## Do zrobienia
-- Sensory (CoreMotion): potrząśnięcie → `showHint()`, przechylenie w lewo/prawo → `answer(1)` / `answer(0)`
-- Wykres postępów (DGCharts) w `ResultsView.swift`
+## Sensory i wykres
+- **Potrząśnięcie** → podpowiedź (maks. 3 na quiz). W symulatorze: **Device → Shake** (Ctrl+Cmd+Z).
+- **Przechylenie** w lewo/prawo → „Fałsz” / „Prawda” w pytaniach prawda/fałsz (akcelerometr, CoreMotion).
+  Symulator nie ma akcelerometru, więc tam działają **strzałki ← / →** na klawiaturze
+  (I/O → Keyboard → Connect Hardware Keyboard musi być włączone).
+- **Wykres postępów** (DGCharts) na ekranie wyników – ostatnie 10 podejść.

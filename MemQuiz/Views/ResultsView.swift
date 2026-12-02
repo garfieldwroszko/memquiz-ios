@@ -12,14 +12,10 @@ struct ResultsView: View {
                 Text("\(last.score)/\(last.total) (\(last.percent)%)")
                     .font(.largeTitle.bold())
 
-                // TODO: tutaj wstawimy wykres postępów z DGCharts
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(.systemGray6))
-                    .frame(height: 200)
-                    .overlay(
-                        Text("Miejsce na wykres postępów")
-                            .foregroundStyle(.secondary)
-                    )
+                Text("Postępy (ostatnie podejścia)")
+                    .font(.headline)
+                ProgressChartView(results: results)
+                    .frame(height: 220)
 
                 Text("Historia")
                     .font(.headline)

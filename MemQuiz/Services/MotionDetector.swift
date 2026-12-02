@@ -77,6 +77,8 @@ final class MotionDetector {
 
 extension Notification.Name {
     static let deviceDidShake = Notification.Name("deviceDidShake")
+    static let simulatorTiltLeft = Notification.Name("simulatorTiltLeft")
+    static let simulatorTiltRight = Notification.Name("simulatorTiltRight")
 }
 
 extension UIWindow {
@@ -87,6 +89,33 @@ extension UIWindow {
         super.motionEnded(motion, with: event)
     }
 }
+
+// MARK: - Tryb testowy w symulatorze: strzałki ← / → udają przechylenie
+// Symulator nie ma akcelerometru. Ten kod kompiluje się TYLKO dla symulatora,
+// na prawdziwym iPhonie działa wyłącznie akcelerometr.
+
+#if targetEnvironment(simulator)
+extension UIWindow {
+    open override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        var handled = false
+        for press in presses {
+            switch press.key?.keyCode {
+            case .keyboardLeftArrow:
+                NotificationCenter.default.post(name: .simulatorTiltLeft, object: nil)
+                handled = true
+            case .keyboardRightArrow:
+                NotificationCenter.default.post(name: .simulatorTiltRight, object: nil)
+                handled = true
+            default:
+                break
+            }
+        }
+        if !handled {
+            super.pressesBegan(presses, with: event)
+        }
+    }
+}
+#endif
 
 // MARK: - Podłączenie do widoku SwiftUI
 
@@ -110,6 +139,13 @@ private struct MotionControlsModifier: ViewModifier {
             }
             .onReceive(NotificationCenter.default.publisher(for: .deviceDidShake)) { _ in
                 onShake()
+            }
+            // Wysyłane tylko w symulatorze (strzałki na klawiaturze)
+            .onReceive(NotificationCenter.default.publisher(for: .simulatorTiltLeft)) { _ in
+                onTiltLeft()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .simulatorTiltRight)) { _ in
+                onTiltRight()
             }
     }
 }
