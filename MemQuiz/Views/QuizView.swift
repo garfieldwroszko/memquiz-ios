@@ -56,7 +56,17 @@ struct QuizView: View {
                         .buttonStyle(.borderedProminent)
                         .controlSize(.large)
                     } else {
-                        // Tymczasowo przycisk; później podpowiedź wywoła też potrząśnięcie telefonu.
+                        if question.isTrueFalse {
+                            Text("Przechyl telefon: w lewo = Fałsz, w prawo = Prawda")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                        if vm.hintsLeft > 0 && !vm.hintVisible {
+                            Text("Potrząśnij telefonem, aby zobaczyć podpowiedź")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                        // Przycisk zapasowy (np. gdy nie da się potrząsnąć)
                         Button("Pokaż podpowiedź") {
                             vm.showHint()
                         }
@@ -67,6 +77,16 @@ struct QuizView: View {
             }
             .navigationTitle("Quiz")
             .navigationBarTitleDisplayMode(.inline)
+            // Sensory: potrząśnięcie = podpowiedź, przechylenie w lewo = Fałsz, w prawo = Prawda
+            .motionControls(
+                onShake: { vm.showHint() },
+                onTiltLeft: {
+                    if vm.current?.isTrueFalse == true { vm.answer(1) }
+                },
+                onTiltRight: {
+                    if vm.current?.isTrueFalse == true { vm.answer(0) }
+                }
+            )
         }
     }
 
